@@ -257,3 +257,18 @@ def test_french_oct_31_halloween_no_l_article():
     combined = '\n'.join(texts)
     assert "l'Halloween" not in combined
     assert "L'Halloween" not in combined
+
+
+def test_french_bede_the_venerable_not_corrupted():
+    """'Bède le Vénérable' must not trigger 'de le ' -> 'du ' across 'Bède le'."""
+    strategy = FrenchStrategy()
+
+    contracted = strategy._contract('St Bède le Vénérable')
+    assert 'Bède le Vénérable' in contracted
+    assert 'Bèdu' not in contracted and 'Bedu' not in contracted
+
+    full_name = strategy.format_feast_full_name(
+        'St. Bede the Venerable', rank=3, is_feast=True
+    )
+    assert 'Bède le Vénérable' in full_name
+    assert 'Bèdu' not in full_name and 'Bedu' not in full_name

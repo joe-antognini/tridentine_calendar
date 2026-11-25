@@ -1,5 +1,6 @@
 """French language strategy."""
 
+import re
 from typing import List, Optional
 
 from tridentine_calendar.i18n.base import BaseLanguageStrategy
@@ -93,19 +94,23 @@ class FrenchStrategy(BaseLanguageStrategy):
         text = text.replace(' et ', '__FR_ET__')
 
         # Clean up any double articles that might have been introduced
-        text = text.replace('le le ', 'le ')
-        text = text.replace('la la ', 'la ')
-        text = text.replace('le la ', 'la ')
-        text = text.replace('la le ', 'le ')
-        text = text.replace("l'l'", "l'")
-        text = text.replace("le l'", "l'")
-        text = text.replace("la l'", "l'")
+        double_articles = (
+            (r'(?:^|(?<=\s))le le(?=\s|$)', 'le'),
+            (r'(?:^|(?<=\s))la la(?=\s|$)', 'la'),
+            (r'(?:^|(?<=\s))le la(?=\s|$)', 'la'),
+            (r'(?:^|(?<=\s))la le(?=\s|$)', 'le'),
+            (r"(?:^|(?<=\s))l'l'", "l'"),
+            (r"(?:^|(?<=\s))le l'", "l'"),
+            (r"(?:^|(?<=\s))la l'", "l'"),
+        )
+        for pattern, replacement in double_articles:
+            text = re.sub(pattern, replacement, text)
 
         # Contractions (handle 'Le' -> 'du' as well as 'le' -> 'du')
-        text = text.replace('de Le ', 'du ')
-        text = text.replace('de le ', 'du ')
-        text = text.replace('de les ', 'des ')
-        text = text.replace('de la Dimanche', 'du Dimanche')
+        text = re.sub(r'(?:^|(?<=\s))de Le(?=\s|$)', 'du', text)
+        text = re.sub(r'(?:^|(?<=\s))de le(?=\s|$)', 'du', text)
+        text = re.sub(r'(?:^|(?<=\s))de les(?=\s|$)', 'des', text)
+        text = re.sub(r'\bde la Dimanche\b', 'du Dimanche', text)
 
         # Protect words that should not trigger elision
         protected = {
@@ -121,16 +126,15 @@ class FrenchStrategy(BaseLanguageStrategy):
 
         # Elisions
         vowels = 'aeiouyàâéèêëîïôûùh'
-        for v in vowels:
-            text = text.replace(f'de {v}', f"de l'{v}")
-            text = text.replace(f'de {v.upper()}', f"de l'{v.upper()}")
+        all_vowels = vowels + vowels.upper()
+        text = re.sub(
+            rf'(?:^|(?<=\s))de ([{all_vowels}])', r"de l'\1", text
+        )
 
         # Special cases for le/la
-        for v in vowels:
-            text = text.replace(f'le {v}', f"l'{v}")
-            text = text.replace(f'le {v.upper()}', f"l'{v.upper()}")
-            text = text.replace(f'la {v}', f"l'{v}")
-            text = text.replace(f'la {v.upper()}', f"l'{v.upper()}")
+        text = re.sub(
+            rf'(?:^|(?<=\s))(?:le|la) ([{all_vowels}])', r"l'\1", text
+        )
 
         # Restore protected words
         for token, placeholder in protected.items():
@@ -148,11 +152,15 @@ class FrenchStrategy(BaseLanguageStrategy):
         text = text.replace("de l'halloween", "d'halloween")
 
         # Final cleanup
-        text = text.replace('de du ', 'du ')
-        text = text.replace('de des ', 'des ')
-        text = text.replace("de l'l'", "de l'")
-        text = text.replace('de le ', 'du ')
-        text = text.replace('de les ', 'des ')
+        final_cleanups = (
+            (r'(?:^|(?<=\s))de du(?=\s|$)', 'du'),
+            (r'(?:^|(?<=\s))de des(?=\s|$)', 'des'),
+            (r"(?:^|(?<=\s))de l'l'", "de l'"),
+            (r'(?:^|(?<=\s))de le(?=\s|$)', 'du'),
+            (r'(?:^|(?<=\s))de les(?=\s|$)', 'des'),
+        )
+        for pattern, replacement in final_cleanups:
+            text = re.sub(pattern, replacement, text)
 
         text = text.replace('__FR_ET__', ' et ')
 

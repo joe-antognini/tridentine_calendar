@@ -131,3 +131,34 @@ def test_french_calendar_july_7_and_sept_16_no_et_apostrophe():
         assert (
             "’et " not in combined
         ), f"Found curly apostrophe before 'et' on {target_date}: {combined}"
+
+
+def test_contract_word_boundaries_start_and_mid_string():
+    """Contractions and double-article cleanups work at start or mid-string without corrupting word endings."""
+    strategy = FrenchStrategy()
+
+    # Beginning of string
+    assert strategy._contract('le le jour') == 'le jour'
+    assert strategy._contract('la la fête') == 'la fête'
+    assert strategy._contract('le la fête') == 'la fête'
+    assert strategy._contract('la le jour') == 'le jour'
+    assert strategy._contract("l'l'Avent") == "l'Avent"
+    assert strategy._contract("le l'Avent") == "l'Avent"
+    assert strategy._contract("la l'Épiphanie") == "l'Épiphanie"
+    assert strategy._contract('de du Christ') == 'du Christ'
+    assert strategy._contract('de des Apôtres') == 'des Apôtres'
+    assert strategy._contract("de l'l'Avent") == "de l'Avent"
+
+    # Middle of string (must preserve preceding space)
+    assert strategy._contract('pour le le jour') == 'pour le jour'
+    assert strategy._contract('pour la la fête') == 'pour la fête'
+    assert strategy._contract('fête de du Christ') == 'fête du Christ'
+    assert strategy._contract('fête de des Apôtres') == 'fête des Apôtres'
+    assert strategy._contract("fête de l'l'Avent") == "fête de l'Avent"
+
+    # Words ending in 'le', 'la', 'de' must not be corrupted
+    assert strategy._contract('belle leçon') == 'belle leçon'
+    assert strategy._contract('villa laïque') == 'villa laïque'
+    assert strategy._contract('monde entier') == 'monde entier'
+    assert strategy._contract('belle église') == 'belle église'
+

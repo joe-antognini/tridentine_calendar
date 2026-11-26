@@ -162,3 +162,26 @@ def test_contract_word_boundaries_start_and_mid_string():
     assert strategy._contract('monde entier') == 'monde entier'
     assert strategy._contract('belle église') == 'belle église'
 
+
+def test_format_more_info_lowercases_initial_article():
+    """Mid-sentence feast names in 'more_info' must not have a capitalized article."""
+    strategy = FrenchStrategy()
+
+    michaelmas = strategy.format_feast_full_name(
+        'Michaelmas', rank=1, is_feast=True
+    )
+    assert michaelmas == 'la Fête de la Saint-Michel'
+    assert (
+        strategy.format_more_info(michaelmas)
+        == "Plus d'informations sur la Fête de la Saint-Michel :"
+    )
+    assert (
+        strategy.format_more_info('La Fête de la Saint-Michel')
+        == "Plus d'informations sur la Fête de la Saint-Michel :"
+    )
+    assert (
+        strategy.format_more_info('La Fête-Dieu')
+        == "Plus d'informations sur la Fête-Dieu :"
+    )
+
+

@@ -202,7 +202,10 @@ class FrenchStrategy(BaseLanguageStrategy):
         return ics_name
 
     def format_more_info(self, name: str) -> str:
-        return self._contract(self.templates['more_info'].format(name=name))
+        formatted_name = make_initial__the__lowercase(name)
+        return self._contract(
+            self.templates['more_info'].format(name=formatted_name)
+        )
 
     def _pluralize_fr_title(self, title: str) -> str:
         """Pluralize a French title."""
@@ -279,7 +282,7 @@ class FrenchStrategy(BaseLanguageStrategy):
 
         if is_already_feast:
             if translated_name.startswith('Fête '):
-                return self._contract('La ' + translated_name)
+                return self._contract('la ' + translated_name)
             return translated_name
 
         if is_generic_sunday:

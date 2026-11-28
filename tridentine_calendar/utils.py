@@ -145,7 +145,7 @@ def add_domain_to_url_description(url, description=None):
 
     """
     domain = urllib.parse.urlparse(url).netloc
-    if domain == 'en.wikipedia.org':
+    if domain.endswith('.wikipedia.org'):
         domain_name = 'Wikipedia'
     elif domain == 'www.newadvent.org':
         domain_name = 'New Advent'

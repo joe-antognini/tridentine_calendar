@@ -74,7 +74,7 @@ class LiturgicalCalendarEventUrl:
             liturgical_calendar_event_url = cls(json_obj['url'], description)
         elif isinstance(json_obj, str):
             domain = urllib.parse.urlparse(json_obj).netloc
-            if domain == 'en.wikipedia.org':
+            if domain.endswith('.wikipedia.org'):
                 description = os.path.basename(json_obj).replace('_', ' ')
                 description = urllib.parse.unquote(description)
                 description = add_domain_to_url_description(json_obj, description)
@@ -121,10 +121,14 @@ class LiturgicalSeason:
     def from_json_key(cls, json_key, lang='en', translator=None):
         """Instantiate a `LiturgicalSeason` object from parsed JSON data."""
         json_obj = SEASON_DATA[json_key]
+        if translator is None:
+            translator = Translator(lang)
+        urls = None
         if 'urls' in json_obj:
+            raw_urls = translator.localize_urls(json_obj['urls'])
             urls = [
                 LiturgicalCalendarEventUrl.from_json(elem, json_key)
-                for elem in json_obj['urls']
+                for elem in raw_urls
             ]
         if 'color' in json_obj:
             color = json_obj['color']
@@ -346,9 +350,10 @@ class LiturgicalCalendarEvent:
             translator=translator,
         )
         if 'urls' in json_obj:
+            raw_urls = event.translator.localize_urls(json_obj['urls'])
             event.urls = [
                 LiturgicalCalendarEventUrl.from_json(elem, default=event.name)
-                for elem in json_obj['urls']
+                for elem in raw_urls
             ]
 
         if 'color' in json_obj:
@@ -431,13 +436,14 @@ class LiturgicalCalendarEvent:
                     description += '• ' + url_obj.url + '\n'
             description += '\n'
 
-        description += self.translator.format_more_info(
-            self.season.full_name(capitalize=False)) + '\n'
-        for url_obj in self.season.urls:
-            if html_formatting:
-                description += '• ' + url_obj.to_href() + '\n'
-            else:
-                description += '• ' + url_obj.url + '\n'
+        if self.season.urls:
+            description += self.translator.format_more_info(
+                self.season.full_name(capitalize=False)) + '\n'
+            for url_obj in self.season.urls:
+                if html_formatting:
+                    description += '• ' + url_obj.to_href() + '\n'
+                else:
+                    description += '• ' + url_obj.url + '\n'
 
         return description.rstrip()
 

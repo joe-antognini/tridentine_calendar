@@ -118,6 +118,9 @@ class Translator:
     def format_ics_summary(self, name: str) -> str:
         return self.strategy.format_ics_summary(name)
 
+    def localize_urls(self, raw_urls: List[Any]) -> List[Any]:
+        return self.strategy.localize_urls(raw_urls)
+
     def format_feria_in_lent(self, lent_week: int, weekday: str) -> str:
         return self.strategy.format_feria_in_lent(lent_week, weekday)
 

@@ -1,7 +1,8 @@
 """French language strategy."""
 
 import re
-from typing import List, Optional
+from typing import Any, List, Optional
+import urllib.parse
 
 from tridentine_calendar.i18n.base import BaseLanguageStrategy
 from tridentine_calendar.i18n.base import Gender
@@ -84,9 +85,21 @@ class FrenchStrategy(BaseLanguageStrategy):
         self._load_csv('i18n/fr/titles_lexicon.csv', 'en', 'fr')
         self._load_csv('i18n/fr/color_lexicon.csv', 'en', 'fr')
         self._load_csv('i18n/fr/class_lexicon.csv', 'en', 'fr')
+        self._load_wikipedia_urls('i18n/fr/wikipedia_urls.csv')
 
         for en, fr in self.CORE_OVERRIDES.items():
             self.translations[en] = fr
+
+    def localize_urls(self, raw_urls: List[Any]) -> List[Any]:
+        """Return only French Wikipedia URLs mapped from English Wikipedia entries."""
+        localized: List[Any] = []
+        for elem in raw_urls:
+            url = elem['url'] if isinstance(elem, dict) else elem
+            if url in self.wikipedia_urls:
+                localized.append(self.wikipedia_urls[url])
+            elif urllib.parse.urlparse(url).netloc == 'fr.wikipedia.org':
+                localized.append(elem)
+        return localized
 
     def _contract(self, text: str) -> str:
         """Apply French contractions and elisions."""

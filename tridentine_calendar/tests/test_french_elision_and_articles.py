@@ -134,7 +134,7 @@ def test_french_calendar_july_7_and_sept_16_no_et_apostrophe():
 
 
 def test_contract_word_boundaries_start_and_mid_string():
-    """Contractions and double-article cleanups work at start or mid-string without corrupting word endings."""
+    """Contractions work at start or mid-string without corrupting word endings."""
     strategy = FrenchStrategy()
 
     # Beginning of string
@@ -183,5 +183,3 @@ def test_format_more_info_lowercases_initial_article():
         strategy.format_more_info('La Fête-Dieu')
         == "Plus d'informations sur la Fête-Dieu :"
     )
-
-

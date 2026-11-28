@@ -310,3 +310,55 @@ def test_french_feasts_seasons_csv_has_unique_en_keys():
 def test_all_i18n_csvs_have_unique_en_keys(csv_path: Path):
     """Ensure all translation CSVs under `i18n/` have unique `en` keys."""
     _assert_unique_keys(csv_path, key_col='en')
+
+
+def test_french_wikipedia_url_localization():
+    """French strategy maps English Wikipedia URLs and drops English-only links."""
+    import datetime as dt
+    from tridentine_calendar.tridentine_calendar import (
+        LiturgicalCalendarEvent,
+        LiturgicalCalendarEventUrl,
+        LiturgicalSeason,
+    )
+
+    fr_trans = Translator('fr')
+    fr_trans.strategy.wikipedia_urls[
+        'https://en.wikipedia.org/wiki/Saint_Nicholas'
+    ] = 'https://fr.wikipedia.org/wiki/Nicolas_de_Myre'
+
+    raw_urls = [
+        'https://www.fisheaters.com/customs1.html',
+        {
+            'url': 'https://www.newadvent.org/cathen/11063b.htm',
+            'description': 'St. Nicholas',
+        },
+        'https://en.wikipedia.org/wiki/Saint_Nicholas',
+        'https://en.wikipedia.org/wiki/Unmapped_Article',
+    ]
+    assert fr_trans.localize_urls(raw_urls) == [
+        'https://fr.wikipedia.org/wiki/Nicolas_de_Myre'
+    ]
+
+    # Non-English Wikipedia URLs extract title and append (Wikipedia)
+    url_obj = LiturgicalCalendarEventUrl.from_json(
+        'https://fr.wikipedia.org/wiki/F%C3%AAte_de_l%27Ascension'
+    )
+    assert url_obj.description == "Fête de l'Ascension (Wikipedia)"
+
+    # Season with no localized URLs must not emit a dangling 'more_info' header
+    season = LiturgicalSeason(
+        'Advent', urls=[], color='Violet', lang='fr', translator=fr_trans
+    )
+    event = LiturgicalCalendarEvent(
+        dt.date(2026, 12, 6),
+        'St. Nicholas',
+        rank=3,
+        color='White',
+        liturgical_event=True,
+        feast=True,
+        season=season,
+        lang='fr',
+        translator=fr_trans,
+    )
+    desc = event.generate_description()
+    assert "Plus d'informations sur l'Avent" not in desc

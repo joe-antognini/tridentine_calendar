@@ -26,6 +26,7 @@ class BaseLanguageStrategy(ABC):
 
     def __init__(self):
         self.translations: Dict[str, str] = {}
+        self.wikipedia_urls: Dict[str, str] = {}
         self.templates = dict(self.templates)
         self.ordinals = dict(self.ordinals)
         self.weekdays = dict(self.weekdays)
@@ -72,6 +73,34 @@ class BaseLanguageStrategy(ABC):
             pass
         except Exception as e:
             print(f"Error loading translation file {resource_path}: {e}")
+
+    def _load_wikipedia_urls(self, resource_path: str) -> None:
+        """Load English-to-localized Wikipedia URL mappings from a CSV resource."""
+        try:
+            package_path = resource_path.split('/')
+            filename = package_path[-1]
+            directory = '.'.join(['tridentine_calendar'] + package_path[:-1])
+
+            content = (resources.files(directory) / filename).read_bytes()
+            reader = csv.DictReader(io.StringIO(content.decode('utf-8')))
+            for row in reader:
+                en_url = (row.get('en') or row.get('en_url') or '').strip()
+                localized_url = (
+                    row.get(self.lang_code)
+                    or row.get(f'{self.lang_code}_url')
+                    or row.get('url')
+                    or ''
+                ).strip()
+                if en_url and localized_url:
+                    self.wikipedia_urls[en_url] = localized_url
+        except (FileNotFoundError, UnicodeDecodeError):
+            pass
+        except Exception as e:
+            print(f"Error loading URL mapping file {resource_path}: {e}")
+
+    def localize_urls(self, raw_urls: List[Any]) -> List[Any]:
+        """Filter or map raw JSON URL entries for this language."""
+        return raw_urls
 
     def translate(self, text: str) -> str:
         """Translate a single term or return the original text."""

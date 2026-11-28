@@ -318,7 +318,6 @@ def test_french_wikipedia_url_localization():
     from tridentine_calendar.tridentine_calendar import (
         LiturgicalCalendarEvent,
         LiturgicalCalendarEventUrl,
-        LiturgicalSeason,
     )
 
     fr_trans = Translator('fr')
@@ -346,9 +345,6 @@ def test_french_wikipedia_url_localization():
     assert url_obj.description == "Fête de l'Ascension (Wikipedia)"
 
     # Season with no localized URLs must not emit a dangling 'more_info' header
-    season = LiturgicalSeason(
-        'Advent', urls=[], color='Violet', lang='fr', translator=fr_trans
-    )
     event = LiturgicalCalendarEvent(
         dt.date(2026, 12, 6),
         'St. Nicholas',
@@ -356,9 +352,9 @@ def test_french_wikipedia_url_localization():
         color='White',
         liturgical_event=True,
         feast=True,
-        season=season,
         lang='fr',
         translator=fr_trans,
     )
+    event.season.urls = []
     desc = event.generate_description()
     assert "Plus d'informations sur l'Avent" not in desc

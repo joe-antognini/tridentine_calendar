@@ -661,6 +661,21 @@ class MajorRogation(MovableFeast):
             return major_rogation + dt.timedelta(2)
 
 
+class VigilOfTheAscension(MovableFeast):
+    """Represents the Vigil of the Ascension."""
+
+    name = 'Vigil of the Ascension'
+
+    @functools.lru_cache()
+    def date(year):
+        """Calculate the date of the Vigil of the Ascension.
+
+        The Vigil of the Ascension is the Wednesday before Ascension Thursday.
+
+        """
+        return Ascension.date(year) - dt.timedelta(1)
+
+
 class Ascension(MovableFeast):
     """Represents Ascension Thursday."""
 
@@ -690,6 +705,21 @@ class MinorRogation(MovableFeast):
 
         """
         return [Ascension.date(year) - dt.timedelta(i) for i in range(3, 0, -1)]
+
+
+class VigilOfPentecost(MovableFeast):
+    """Represents the Vigil of Pentecost."""
+
+    name = 'Vigil of Pentecost'
+
+    @functools.lru_cache()
+    def date(year):
+        """Calculate the date of the Vigil of Pentecost.
+
+        The Vigil of Pentecost is the Saturday before Pentecost Sunday.
+
+        """
+        return Pentecost.date(year) - dt.timedelta(1)
 
 
 class Pentecost(MovableFeast):

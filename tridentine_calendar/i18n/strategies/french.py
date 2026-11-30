@@ -288,7 +288,8 @@ class FrenchStrategy(BaseLanguageStrategy):
         is_generic_sunday = (
             'Sunday' in name or 'dimanche' in translated_name.lower())
         is_already_feast = (name.startswith('Feast')
-                            or 'fête' in translated_name.lower())
+                            or 'fête' in translated_name.lower()
+                            or 'vigile' in translated_name.lower())
 
         if not is_feast:
             return translated_name

@@ -387,6 +387,23 @@
       "http://www.newadvent.org/cathen/13110b.htm"
     ]
   }, 
+  "Vigil of the Ascension": {
+    "color": "White",
+    "liturgical_event": true,
+    "class": 2,
+    "is_vigil": true,
+    "urls": [
+      "https://fisheaters.com/customseastertide6.html", 
+      {
+        "url": "https://en.wikipedia.org/wiki/Feast_of_the_Ascension", 
+        "description": "Feast of the Ascension"
+      }, 
+      {
+        "url": "http://www.newadvent.org/cathen/01767b.htm", 
+        "description": "Feast of the Ascension"
+      }
+    ]
+  }, 
   "Ascension": {
     "liturgical_event": true,
     "class": 1,

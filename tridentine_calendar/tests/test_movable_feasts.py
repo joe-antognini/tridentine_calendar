@@ -120,6 +120,9 @@ class TestMovableFeastDates(unittest.TestCase):
     def test_major_rogation(self):
         self.assertEqual(mf.MajorRogation.date(2018), dt.date(2018, 4, 25))
 
+    def test_vigil_of_the_ascension(self):
+        self.assertEqual(mf.VigilOfTheAscension.date(2018), dt.date(2018, 5, 9))
+
     def test_ascension(self):
         self.assertEqual(mf.Ascension.date(2018), dt.date(2018, 5, 10))
 
@@ -128,6 +131,9 @@ class TestMovableFeastDates(unittest.TestCase):
             mf.MinorRogation.date(2018),
             [dt.date(2018, 5, 7), dt.date(2018, 5, 8), dt.date(2018, 5, 9)],
         )
+
+    def test_vigil_of_pentecost(self):
+        self.assertEqual(mf.VigilOfPentecost.date(2018), dt.date(2018, 5, 19))
 
     def test_pentecost(self):
         self.assertEqual(mf.Pentecost.date(2018), dt.date(2018, 5, 20))
@@ -174,3 +180,18 @@ class TestMovableFeastDates(unittest.TestCase):
     def test_st_johns_eve(self):
         self.assertEqual(mf.StJohnsEve.date(2021), dt.date(2021, 6, 23))
         self.assertEqual(mf.StJohnsEve.date(2022), dt.date(2022, 6, 22))
+
+    def test_vigils_appear_in_calendar(self):
+        from tridentine_calendar.tridentine_calendar import LiturgicalYear
+
+        cal_en = LiturgicalYear(2018, lang='en')
+        asc_vigil_names = [e.name for e in cal_en[dt.date(2018, 5, 9)]]
+        pent_vigil_names = [e.name for e in cal_en[dt.date(2018, 5, 19)]]
+        self.assertIn('Vigil of the Ascension', asc_vigil_names)
+        self.assertIn('Vigil of Pentecost', pent_vigil_names)
+
+        cal_fr = LiturgicalYear(2018, lang='fr')
+        fr_asc_names = [e.full_name() for e in cal_fr[dt.date(2018, 5, 9)]]
+        fr_pent_names = [e.full_name() for e in cal_fr[dt.date(2018, 5, 19)]]
+        self.assertIn("La Vigile de l'Ascension", fr_asc_names)
+        self.assertIn('La Vigile de la Pentecôte', fr_pent_names)

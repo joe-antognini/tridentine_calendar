@@ -1520,6 +1520,10 @@
     {
       "obligation": false,
       "name": "St. Mark",
+      "titles": [
+        "Evangelist",
+        "Martyr"
+      ],
       "urls": [
         "https://en.wikipedia.org/wiki/Feast_of_Saint_Mark",
         "https://en.wikipedia.org/wiki/Mark_the_Evangelist",

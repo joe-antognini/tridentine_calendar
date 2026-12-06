@@ -34,9 +34,9 @@ class JapaneseStrategy(BaseLanguageStrategy):
         'feria_in_passion_week': '受難週の{weekday}',
         'class_feria': '{name}は{rank}の{type}です。',
         'liturgical_color': '典礼色は{color}です。',
-        'outranking': '{feast}は{outranking_feast}に優先されます。',
+        'outranking': '{feast}は{outranking_feast}に譲ります（記念のみ）。',
         'outranking_this_year': (
-            '今年は{feast}は{outranking_feast}に優先されます。'),
+            '今年は{feast}は{outranking_feast}に譲ります（記念のみ）。'),
         'holy_day': '{name}は守るべき祝日です。',
         'no_special_liturgy': '{name}には特別な典礼はありません。',
         'today_is_commemoration': '今日は記念日です。',

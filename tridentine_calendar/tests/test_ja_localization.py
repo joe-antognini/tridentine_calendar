@@ -67,3 +67,41 @@ def test_ja_local_feasts():
     cal_2023 = LiturgicalCalendar(2023, lang='ja')
     feb25_events = [e.name for e in cal_2023[dt.date(2023, 2, 25)]]
     assert 'Bls. Diogo de Carvalho & Companions' in feb25_events
+
+
+def test_ja_st_mark_april_25_is_evangelist_not_pope():
+    """April 25 St. Mark must be 福音史家聖マルコ, not overwritten by Oct 7 Pope Mark."""
+    cal = LiturgicalCalendar(2026, lang='ja')
+    apr25 = next(e for e in cal[dt.date(2026, 4, 25)] if e.name == 'St. Mark')
+    assert '福音史家聖マルコ' in apr25.full_name()
+    assert '教皇' not in apr25.full_name()
+
+    oct7 = next(e for e in cal[dt.date(2026, 10, 7)] if e.name == 'Pope Mark')
+    assert '聖マルコ教皇' in oct7.full_name()
+
+
+def test_ja_newly_added_feasts_are_translated():
+    """All requested feasts/observances have Japanese translations."""
+    translator = Translator(lang='ja')
+    names = [
+        'Twelfth Night',
+        "St. Peter's Chair",
+        'Chair of Unity Octave',
+        'St. Raymond of Peñafort',
+        'Fat Thursday',
+        'Shrove Monday',
+        'Mardi Gras',
+        'Vigil of the Ascension',
+        'The Supplica (Our Lady of Pompeii)',
+        'St. Dymphna',
+        'St. Isidore the Farmer',
+        'St. Columba',
+        'St. Germaine Cousin',
+        'St. Thomas More',
+        'St. Veronica',
+        'Fourteen Holy Helpers',
+        'St. Rosalia',
+        'St. Mary of Egypt',
+    ]
+    for name in names:
+        assert translator.translate(name) != name, f'Missing translation for {name}'

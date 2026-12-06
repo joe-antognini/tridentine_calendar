@@ -1,6 +1,6 @@
 file,path,dates_en,dates_ja,en,ja,url 1,url 2,notes
 fixed_feasts_ferias_et_al.json,January 1[0].name,1-Jan,1月1日,The Circumcision,主イエズス・キリストの御割礼の祝日,,,
-fixed_feasts_ferias_et_al.json,January 5[0].name,5-Jan,1月5日,Twelfth Night,,,,Not observed in Japan
+fixed_feasts_ferias_et_al.json,January 5[0].name,5-Jan,1月5日,Twelfth Night,公現祭前夜,,,Not observed in Japan
 fixed_feasts_ferias_et_al.json,January 6[0].name,6-Jan,1月6日,Three Kings Day,主の御公現の祝日,,,
 fixed_feasts_ferias_et_al.json,January 11[0].name,11-Jan,1月11日,Pope Hyginus,聖ヒジノ,,,
 fixed_feasts_ferias_et_al.json,January 13[0].name,13-Jan,1月13日,Baptism of Christ,主イエズス・キリストの受洗記念,,,
@@ -8,13 +8,13 @@ fixed_feasts_ferias_et_al.json,January 14[0].name,14-Jan,1月14日,St. Hilary,�
 fixed_feasts_ferias_et_al.json,January 15[0].name,15-Jan,1月15日,St. Paul the Hermit,聖パウロ最初の隠修士,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=011501,,
 fixed_feasts_ferias_et_al.json,January 16[0].name,16-Jan,1月16日,Pope Marcellus I,聖マルチェロ一世教皇,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=011601,,
 fixed_feasts_ferias_et_al.json,January 17[0].name,17-Jan,1月17日,St. Anthony the Great,聖アントニオ,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=011701,,
-fixed_feasts_ferias_et_al.json,January 18[0].name,18-Jan,1月18日,St. Peter's Chair,,,,Apparently an error for February 22
+fixed_feasts_ferias_et_al.json,January 18[0].name,18-Jan,1月18日,St. Peter's Chair,聖ペトロの使徒座,,,Apparently an error for February 22
 fixed_feasts_ferias_et_al.json,January 18[1].name,18-Jan,1月18日,St. Prisca,聖女プリスカ,,,
 fixed_feasts_ferias_et_al.json,January 19[0].name,19-Jan,1月19日,"SS. Marius, Martha, Audifax, & Abachum",聖マリオ、聖女マルタ、聖アウディファチェ、聖アバコ,,,
 fixed_feasts_ferias_et_al.json,January 20[0].name,20-Jan,1月20日,Pope Fabian & St. Sebastian,聖ファビアノ教皇、聖セバスティアノ,https://www.pauline.or.jp/calendariosanti/gen_saint50.php?id=012002,,
 fixed_feasts_ferias_et_al.json,January 21[0].name,21-Jan,1月21日,St. Agnes,聖アグネス,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=012101,,
 fixed_feasts_ferias_et_al.json,January 22[0].name,22-Jan,1月22日,SS. Vincent & Anastasius,聖ヴィンチェンツィオ、聖アナスタジオ,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=012201,,
-fixed_feasts_ferias_et_al.json,January 23[0].name,23-Jan,1月23日,St. Raymond of Peﾃｱafort,ペニャフォルトの聖ライムンド,,,
+fixed_feasts_ferias_et_al.json,January 23[0].name,23-Jan,1月23日,St. Raymond of Peñafort,ペニャフォルトの聖ライムンド,,,
 fixed_feasts_ferias_et_al.json,January 24[0].name,24-Jan,1月24日,St. Timothy,聖ティモテオ,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=012601,,
 fixed_feasts_ferias_et_al.json,January 25[0].name,25-Jan,1月25日,Conversion of St. Paul,使徒聖パウロの回心,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=012501,,
 fixed_feasts_ferias_et_al.json,January 26[0].name,26-Jan,1月26日,St. Polycarp,聖ポリカルポ,https://www.pauline.or.jp/calendariosanti/gen_saint50.php?id=022302,,
@@ -66,7 +66,7 @@ fixed_feasts_ferias_et_al.json,April 22[0].name,22-Apr,4月22日,SS. Soter & Cai
 fixed_feasts_ferias_et_al.json,April 23[0].name,23-Apr,4月23日,St. George,聖ジェオルジオ,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=042301,,
 fixed_feasts_ferias_et_al.json,April 24[0].name,24-Apr,4月24日,St. Fidelis of Sigmaringen,シグマリンゲンの聖フィデリス,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=042401,,
 fixed_feasts_ferias_et_al.json,April 24[1].name,24-Apr,4月24日,St. Mark's Eve,聖マルコの祝日の前日（徹夜）,,,Not observed in Japan
-fixed_feasts_ferias_et_al.json,April 25[0].name,25-Apr,4月25日,St. Mark,聖マルコ,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=042501,,
+fixed_feasts_ferias_et_al.json,April 25[0].name,25-Apr,4月25日,St. Mark,福音史家聖マルコ,https://www.pauline.or.jp/calendariosanti/gen_saint365.php?id=042501,,
 fixed_feasts_ferias_et_al.json,April 26[0].name,26-Apr,4月26日,SS. Cletus and Marcellinus,聖クレト、聖マルチェリーノ両教皇,,,
 fixed_feasts_ferias_et_al.json,April 27[0].name,27-Apr,4月27日,St. Peter Canisius,聖ペトロ・カニジオ,https://www.pauline.or.jp/calendariosanti/gen_saint50.php?id=122101,,
 fixed_feasts_ferias_et_al.json,April 28[0].name,28-Apr,4月28日,St. Paul of the Cross,十字架の聖パウロ,https://www.pauline.or.jp/calendariosanti/gen_saint50.php?id=101901,,
@@ -301,7 +301,7 @@ movable_feasts_ferias_et_al.json,__key__,,,Easter Saturday,御復活後の土曜
 movable_feasts_ferias_et_al.json,__key__,,,Easter Thursday,御復活後の木曜日,,,
 movable_feasts_ferias_et_al.json,__key__,,,Easter Tuesday,御復活後の火曜日,,,
 movable_feasts_ferias_et_al.json,__key__,,,Easter Wednesday,御復活後の水曜日,,,
-movable_feasts_ferias_et_al.json,__key__,,,Fat Thursday,,,,Not observed in Japan
+movable_feasts_ferias_et_al.json,__key__,,,Fat Thursday,脂の木曜日,,,Not observed in Japan
 movable_feasts_ferias_et_al.json,__key__,,,Gaudete Sunday,喜びの主日,,,
 movable_feasts_ferias_et_al.json,__key__,,,Good Friday,聖金曜日,,,
 movable_feasts_ferias_et_al.json,__key__,,,Holy Saturday,聖土曜日,,,
@@ -311,7 +311,7 @@ movable_feasts_ferias_et_al.json,__key__,,,Laetare Sunday,バラの主日,,,
 movable_feasts_ferias_et_al.json,__key__,,,Last Sunday after Pentecost,聖霊降臨後の最後の主日,,,
 movable_feasts_ferias_et_al.json,__key__,,,Lenten Embertide,四旬節の四季の斎日,,,
 movable_feasts_ferias_et_al.json,__key__,,,Major Rogation,大祈願祭,,,
-movable_feasts_ferias_et_al.json,__key__,,,Mardi Gras,,,,Not observed in Japan
+movable_feasts_ferias_et_al.json,__key__,,,Mardi Gras,マルディグラ（肥沃な火曜日）,,,Not observed in Japan
 movable_feasts_ferias_et_al.json,__key__,,,Maundy Thursday,聖木曜日,,,
 movable_feasts_ferias_et_al.json,__key__,,,Michaelmas Embertide,9月の四季の斎日,,,
 movable_feasts_ferias_et_al.json,__key__,,,Minor Rogation,小祈願祭,,,
@@ -330,7 +330,7 @@ movable_feasts_ferias_et_al.json,St. Matthias.color,,,Red,赤,,,
 movable_feasts_ferias_et_al.json,Gaudete Sunday.color,,,Rose,バラ,,,
 movable_feasts_ferias_et_al.json,__key__,,,Septuagesima,七旬節,,,
 movable_feasts_ferias_et_al.json,__key__,,,Sexagesima,六旬節,,,
-movable_feasts_ferias_et_al.json,__key__,,,Shrove Monday,,,,Not observed in Japan
+movable_feasts_ferias_et_al.json,__key__,,,Shrove Monday,告解の月曜日,,,Not observed in Japan
 movable_feasts_ferias_et_al.json,__key__,,,Spy Wednesday,聖水曜日,,,
 movable_feasts_ferias_et_al.json,__key__,,,St. Gabriel of Our Lady of Sorrows,御悲しみの聖母のガブリエル,,,
 movable_feasts_ferias_et_al.json,__key__,,,St. John's Day,洗者聖ヨハネ誕生,,,
@@ -360,3 +360,15 @@ seasons.json,__key__,,,Time after Epiphany,御公現の祝日後の期間,,,
 seasons.json,__key__,,,Time after Pentecost,聖霊降臨の祝日後の期間,,,
 seasons.json,Advent.color,,,Violet,紫,,,
 seasons.json,Christmastide.color,,,White,白,,,
+fixed_feasts_ferias_et_al.json,January 18[2].name,18-Jan,1月18日,Chair of Unity Octave,キリスト教一致祈祷週間,,,
+fixed_feasts_ferias_et_al.json,April 2[2].name,2-Apr,4月2日,St. Mary of Egypt,エジプトの聖マリア,,,
+fixed_feasts_ferias_et_al.json,May 15[1].name,15-May,5月15日,St. Dymphna,聖ディンプナ,,,
+fixed_feasts_ferias_et_al.json,May 15[2].name,15-May,5月15日,St. Isidore the Farmer,農夫の聖イシドロ,,,
+fixed_feasts_ferias_et_al.json,June 9[1].name,9-Jun,6月9日,St. Columba,聖コルンバ,,,
+fixed_feasts_ferias_et_al.json,June 15[1].name,15-Jun,6月15日,St. Germaine Cousin,聖ジェルメーヌ・クザン,,,
+fixed_feasts_ferias_et_al.json,July 6[0].name,6-Jul,7月6日,St. Thomas More,聖トマス・モア,,,
+fixed_feasts_ferias_et_al.json,July 12[2].name,12-Jul,7月12日,St. Veronica,聖ヴェロニカ,,,
+fixed_feasts_ferias_et_al.json,August 8[2].name,8-Aug,8月8日,Fourteen Holy Helpers,十四救難聖人,,,
+fixed_feasts_ferias_et_al.json,September 4[0].name,4-Sep,9月4日,St. Rosalia,聖ロザリア,,,
+movable_feasts_ferias_et_al.json,__key__,,,Vigil of the Ascension,主の昇天の祝日の前日（徹夜）,,,
+movable_feasts_ferias_et_al.json,__key__,,,The Supplica (Our Lady of Pompeii),ポンペイの聖母への祈願,,,

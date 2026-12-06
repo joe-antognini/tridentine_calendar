@@ -177,7 +177,10 @@ class JapaneseStrategy(BaseLanguageStrategy):
                                         if rank and rank.isdigit()
                                         else 4)
 
-                                if event_ja_name:
+                                if (
+                                    event_ja_name
+                                    and event_name not in self.translations
+                                ):
                                     self.translations[
                                         event_name] = event_ja_name
 

@@ -62,7 +62,7 @@ class TestLiturgicalCalendarEventUrl(unittest.TestCase):
             'https://en.wikipedia.org/Saturnin', 'Saturnin (Wikipedia)')
         self.assertEqual(
             feast_link.to_href(),
-            '<a href=https://en.wikipedia.org/Saturnin>Saturnin (Wikipedia)</a>',
+            '<a href="https://en.wikipedia.org/Saturnin">Saturnin (Wikipedia)</a>',
         )
 
 

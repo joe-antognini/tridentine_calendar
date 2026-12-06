@@ -88,7 +88,7 @@ class LiturgicalCalendarEventUrl:
 
     def to_href(self):
         """Return the URL as an HTML HREF string."""
-        return f'<a href={self.url}>{self.description}</a>'
+        return f'<a href="{self.url}">{self.description}</a>'
 
 
 class LiturgicalSeason:

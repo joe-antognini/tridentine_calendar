@@ -367,3 +367,15 @@ class FrenchStrategy(BaseLanguageStrategy):
         if self._is_plural(name):
             template = template.replace(" n'a pas ", " n'ont pas ")
         return template.format(name=name)
+
+    def format_lent_commemoration(self, feast_name: str, feria_name: str) -> str:
+        """Format Lent commemoration with lowercase weekday and definite article."""
+        if feria_name:
+            feria_name = feria_name[0].lower() + feria_name[1:]
+            if not feria_name.startswith(('le ', 'la ', "l'", 'les ')):
+                feria_name = 'le ' + feria_name
+        return self._contract(
+            self.templates['lent_commemoration'].format(
+                feast=feast_name, feria=feria_name
+            )
+        )

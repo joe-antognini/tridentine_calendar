@@ -215,3 +215,22 @@ def test_easter_and_pentecost_week_ferias_french():
     assert 'Le lundi de la Pentecôte est une férie de Ire classe.' in (
         pentecost_monday.generate_description()
     )
+
+
+def test_lent_commemoration_uses_du_and_lowercase_weekday():
+    """Lent commemorations use 'pendant la messe du <lowercase weekday> ...'."""
+    strategy = FrenchStrategy()
+    result = strategy.format_lent_commemoration(
+        'la fête de St Casimir',
+        'Lundi de la première semaine de Carême',
+    )
+    assert (
+        'pendant la messe du lundi de la première semaine de Carême.' in result
+    )
+
+    cal_2026 = LiturgicalYear(2026, lang='fr')
+    casimir = cal_2026[dt.date(2026, 3, 4)][0]
+    assert (
+        'pendant la messe du mercredi de la deuxième semaine de Carême.'
+        in casimir.generate_description()
+    )

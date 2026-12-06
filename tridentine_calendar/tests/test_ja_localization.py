@@ -136,3 +136,8 @@ def test_ja_separate_templates_for_ferias_vigils_sundays_observances():
     assert translator.format_feast_full_name('Chair of Unity Octave', None) == (
         'キリスト教一致祈祷週間の記念日'
     )
+
+    # Seasons
+    assert translator.format_season_name('Christmastide') == '御降誕の祝日の期間'
+    assert translator.format_season_name('Paschal Triduum') == '聖なる過越の三日間'
+    assert translator.format_season_name('Shrovetide') == '謝肉祭の期間'

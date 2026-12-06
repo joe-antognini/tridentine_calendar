@@ -307,8 +307,9 @@ class FrenchStrategy(BaseLanguageStrategy):
         template_key = (
             'feast_full_name' if rank != 4 else 'commemoration_full_name')
         template = self.templates[template_key]
+        formatted_name = make_initial__the__lowercase(translated_name)
 
-        return self._contract(template.format(name=translated_name))
+        return self._contract(template.format(name=formatted_name))
 
     def format_class_feria(self, name: str, rank: int, is_feast: bool) -> str:
         type_str = (self.templates['types']['feast'] if is_feast

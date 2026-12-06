@@ -183,3 +183,17 @@ def test_format_more_info_lowercases_initial_article():
         strategy.format_more_info('La Fête-Dieu')
         == "Plus d'informations sur la Fête-Dieu :"
     )
+
+
+def test_feast_template_lowercases_article_in_translated_name():
+    """Articles in translated feast names are lowercased inside 'la fête de {name}'."""
+    strategy = FrenchStrategy()
+
+    assert (
+        strategy.format_feast_full_name("St. Peter's Chair", rank=2, is_feast=True)
+        == 'la fête de la Chaire de St Pierre'
+    )
+    assert (
+        strategy.format_feast_full_name('Fourteen Holy Helpers', rank=4, is_feast=True)
+        == 'la commémoraison des Quatorze Saints Auxiliaires'
+    )

@@ -234,3 +234,10 @@ def test_lent_commemoration_uses_du_and_lowercase_weekday():
         'pendant la messe du mercredi de la deuxième semaine de Carême.'
         in casimir.generate_description()
     )
+
+
+def test_stigmata_of_st_francis_has_no_confessor_title():
+    """September 17 (Stigmata of St. Francis) must not have a '(confesseurs)' tag."""
+    cal_2026 = LiturgicalYear(2026, lang='fr')
+    stigmata = cal_2026[dt.date(2026, 9, 17)][0]
+    assert 'confesseur' not in stigmata.full_name().lower()

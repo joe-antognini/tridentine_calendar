@@ -273,6 +273,7 @@
   "Easter Monday": {
     "liturgical_event": true,
     "class": 1,
+    "feast": false,
     "urls": [
       "https://fisheaters.com/customseastertide2.html", 
       "https://en.wikipedia.org/wiki/Easter", 
@@ -282,6 +283,7 @@
   "Easter Tuesday": {
     "liturgical_event": true,
     "class": 1,
+    "feast": false,
     "urls": [
       "https://fisheaters.com/customseastertide2.html", 
       "https://en.wikipedia.org/wiki/Easter", 
@@ -291,6 +293,7 @@
   "Easter Wednesday": {
     "liturgical_event": true,
     "class": 1,
+    "feast": false,
     "urls": [
       "https://fisheaters.com/customseastertide2.html", 
       "https://en.wikipedia.org/wiki/Easter", 
@@ -300,6 +303,7 @@
   "Easter Thursday": {
     "liturgical_event": true,
     "class": 1,
+    "feast": false,
     "urls": [
       "https://fisheaters.com/customseastertide2.html", 
       "https://en.wikipedia.org/wiki/Easter", 
@@ -309,6 +313,7 @@
   "Easter Friday": {
     "liturgical_event": true,
     "class": 1,
+    "feast": false,
     "urls": [
       "https://fisheaters.com/customseastertide2.html", 
       "https://en.wikipedia.org/wiki/Easter", 
@@ -318,6 +323,7 @@
   "Easter Saturday": {
     "liturgical_event": true,
     "class": 1,
+    "feast": false,
     "urls": [
       "https://fisheaters.com/customseastertide2.html", 
       "https://en.wikipedia.org/wiki/Easter", 
@@ -469,6 +475,7 @@
   "Pentecost Monday": {
     "color": "Red",
     "class": 1,
+    "feast": false,
     "liturgical_event": true,
     "urls": [
       "https://en.wikipedia.org/wiki/Pentecost"
@@ -478,6 +485,7 @@
     "color": "Red",
     "liturgical_event": true,
     "class": 1,
+    "feast": false,
     "urls": [
       "https://en.wikipedia.org/wiki/Pentecost"
     ]
@@ -495,6 +503,7 @@
     "color": "Red",
     "liturgical_event": true,
     "class": 1,
+    "feast": false,
     "urls": [
       "https://en.wikipedia.org/wiki/Pentecost"
     ]

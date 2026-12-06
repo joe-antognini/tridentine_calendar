@@ -197,3 +197,21 @@ def test_feast_template_lowercases_article_in_translated_name():
         strategy.format_feast_full_name('Fourteen Holy Helpers', rank=4, is_feast=True)
         == 'la commémoraison des Quatorze Saints Auxiliaires'
     )
+
+
+def test_easter_and_pentecost_week_ferias_french():
+    """Easter and Pentecost weekdays format as 'le <weekday> ...'."""
+    cal_2026 = LiturgicalYear(2026, lang='fr')
+
+    easter_monday = cal_2026[dt.date(2026, 4, 6)][0]
+    assert easter_monday.full_name(capitalize=False) == 'le lundi de Pâques'
+    assert easter_monday.full_name(capitalize=True) == 'Le lundi de Pâques'
+    desc = easter_monday.generate_description()
+    assert 'Le lundi de Pâques est une férie de Ire classe.' in desc
+    assert 'fête de' not in desc
+
+    pentecost_monday = cal_2026[dt.date(2026, 5, 25)][0]
+    assert pentecost_monday.full_name(capitalize=False) == 'le lundi de la Pentecôte'
+    assert 'Le lundi de la Pentecôte est une férie de Ire classe.' in (
+        pentecost_monday.generate_description()
+    )

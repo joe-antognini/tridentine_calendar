@@ -105,3 +105,34 @@ def test_ja_newly_added_feasts_are_translated():
     ]
     for name in names:
         assert translator.translate(name) != name, f'Missing translation for {name}'
+
+
+def test_ja_separate_templates_for_ferias_vigils_sundays_observances():
+    """Ferias, vigils, Sundays, and non-liturgical observances must not get の祝日."""
+    translator = Translator(lang='ja')
+
+    # Ferias (is_feast=False)
+    ash_wed = translator.format_feast_full_name('Ash Wednesday', 1, is_feast=False)
+    assert ash_wed == '灰の水曜日'
+    assert translator.format_class_feria(ash_wed, 1, False) == (
+        '灰の水曜日は一級の平休日です。'
+    )
+
+    ember = translator.format_feast_full_name('Advent Embertide', 2, is_feast=False)
+    assert ember == '待降節の四季の斎日'
+    assert translator.format_class_feria(ember, 2, False) == (
+        '待降節の四季の斎日は二級の平休日です。'
+    )
+
+    # Vigils
+    assert translator.format_feast_full_name('Vigil of Pentecost', 1) == (
+        '聖霊降臨の大祝日の前日（徹夜）'
+    )
+
+    # Sundays
+    assert translator.format_feast_full_name('Trinity Sunday', 1) == '三位一体の主日'
+
+    # Devotional / folk observances (rank=None)
+    assert translator.format_feast_full_name('Chair of Unity Octave', None) == (
+        'キリスト教一致祈祷週間の記念日'
+    )

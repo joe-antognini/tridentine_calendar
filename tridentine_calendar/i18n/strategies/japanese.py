@@ -19,6 +19,9 @@ class JapaneseStrategy(BaseLanguageStrategy):
     TEMPLATES = {
         'feast_full_name': '{name}の祝日',
         'commemoration_full_name': '{name}の記念',
+        'feria_full_name': '{name}',
+        'sunday_full_name': '{name}',
+        'observance_full_name': '{name}の記念日',
         'basilica_full_name': '{name}の祝日',
         'basilica_commemoration_full_name': '{name}の記念',
         'vigil_full_name': '{name}の祝日の前夜祭',
@@ -106,12 +109,30 @@ class JapaneseStrategy(BaseLanguageStrategy):
                 translated_name = f"{translated_name} ({titles_str})"
 
         is_generic_sunday = ('Sunday' in name or '主日' in translated_name)
+        is_vigil = (
+            'Vigil' in name
+            or 'Eve' in name
+            or '前日' in translated_name
+            or '徹夜' in translated_name
+        )
         is_already_feast = (name.startswith('Feast')
                             or translated_name.startswith('祝日')
                             or '祝日' in translated_name)
 
-        if is_generic_sunday or is_already_feast:
+        if is_generic_sunday:
+            return self.templates['sunday_full_name'].format(
+                name=translated_name)
+        if is_vigil:
+            return self.templates['vigil_generic_full_name'].format(
+                name=translated_name)
+        if not is_feast:
+            return self.templates['feria_full_name'].format(
+                name=translated_name)
+        if is_already_feast:
             return translated_name
+        if rank is None:
+            return self.templates['observance_full_name'].format(
+                name=translated_name)
         if rank == 4:
             return self.templates['commemoration_full_name'].format(
                 name=translated_name)

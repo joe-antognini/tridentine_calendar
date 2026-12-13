@@ -6,11 +6,13 @@ from .base import BaseLanguageStrategy
 from .strategies.english import EnglishStrategy
 from .strategies.french import FrenchStrategy
 from .strategies.japanese import JapaneseStrategy
+from .strategies.spanish import SpanishStrategy
 
 STRATEGIES: Dict[str, Type[BaseLanguageStrategy]] = {
     'en': EnglishStrategy,
     'fr': FrenchStrategy,
     'ja': JapaneseStrategy,
+    'es': SpanishStrategy,
 }
 
 

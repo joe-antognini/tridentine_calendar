@@ -7,6 +7,7 @@ from .factory import get_strategy
 from .strategies.english import EnglishStrategy
 from .strategies.french import FrenchStrategy
 from .strategies.japanese import JapaneseStrategy
+from .strategies.spanish import SpanishStrategy
 
 
 class Translator:
@@ -16,6 +17,7 @@ class Translator:
         'en': EnglishStrategy.TEMPLATES,
         'fr': FrenchStrategy.TEMPLATES,
         'ja': JapaneseStrategy.TEMPLATES,
+        'es': SpanishStrategy.TEMPLATES,
     }
 
     def __init__(self, lang: str = 'en'):

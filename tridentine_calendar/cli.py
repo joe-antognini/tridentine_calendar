@@ -65,8 +65,8 @@ def parse_args(args):
     parser.add_argument(
         '--lang',
         default='en',
-        choices=['en', 'ja', 'fr'],
-        help='Language to use for the calendar (e.g., en, ja, fr).',
+        choices=['en', 'ja', 'fr', 'es'],
+        help='Language to use for the calendar (e.g., en, ja, fr, es).',
     )
 
     return parser.parse_args(args)

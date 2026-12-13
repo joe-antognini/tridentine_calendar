@@ -1,9 +1,9 @@
 """Setup script for `tridentine_calendar`."""
 
-from setuptools import setup
+from setuptools import find_packages, setup
 
 with open('README.md') as fp:
-    long_description=fp.read()
+    long_description = fp.read()
 
 setup(
     name='tridentine_calendar',
@@ -15,7 +15,7 @@ setup(
     author='Joseph O\'Brien Antognini',
     author_email='joe.antognini@gmail.com',
     license='MIT',
-    packages=['tridentine_calendar'],
+    packages=find_packages(exclude=['*.tests', '*.tests.*']),
     install_requires=[
         'icalendar',
     ],

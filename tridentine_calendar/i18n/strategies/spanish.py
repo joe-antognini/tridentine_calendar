@@ -327,8 +327,10 @@ class SpanishStrategy(BaseLanguageStrategy):
         )
         template = self.templates[template_key]
         is_plural = self._is_plural(feast)
+        lower_feast = feast.lstrip('» ').lstrip('› ').lstrip().lower()
         is_masculine = (
-            'domingo' in feast.lower() or feast.lower().startswith(('el ', 'los '))
+            'domingo' in lower_feast
+            or lower_feast.startswith(('el ', 'los ', 'santos ', 'san ', 'santo '))
         )
         if is_plural:
             template = template.replace(' es ', ' son ')

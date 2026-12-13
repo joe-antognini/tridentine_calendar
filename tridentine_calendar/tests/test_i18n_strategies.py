@@ -15,12 +15,14 @@ from tridentine_calendar.i18n import (
 from tridentine_calendar.i18n.strategies.english import EnglishStrategy
 from tridentine_calendar.i18n.strategies.french import FrenchStrategy
 from tridentine_calendar.i18n.strategies.japanese import JapaneseStrategy
+from tridentine_calendar.i18n.strategies.spanish import SpanishStrategy
 
 
 def test_get_strategy():
     assert isinstance(get_strategy('en'), EnglishStrategy)
     assert isinstance(get_strategy('fr'), FrenchStrategy)
     assert isinstance(get_strategy('ja'), JapaneseStrategy)
+    assert isinstance(get_strategy('es'), SpanishStrategy)
     # Default fallback is English
     assert isinstance(get_strategy('unknown_lang'), EnglishStrategy)
 
@@ -57,6 +59,7 @@ def test_translator_facade_backward_compatibility():
     assert 'en' in Translator.TEMPLATES
     assert 'fr' in Translator.TEMPLATES
     assert 'ja' in Translator.TEMPLATES
+    assert 'es' in Translator.TEMPLATES
 
     trans_en = Translator('en')
     assert trans_en.lang == 'en'
@@ -77,6 +80,14 @@ def test_translator_facade_backward_compatibility():
     assert trans_ja.get_ordinal(1) == '第一'
     assert trans_ja.translate('Monday') == '月曜日'
     assert trans_ja.format_titles(['Bishop', 'Confessor']) == '司教、証聖者'
+
+    trans_es = Translator('es')
+    assert trans_es.lang == 'es'
+    assert trans_es.get_ordinal(1) == 'primer'
+    assert trans_es.translate('Monday') == 'Lunes'
+    assert trans_es._contract('de el vino') == 'del vino'
+    assert trans_es._is_plural('Los apóstoles') is True
+    assert trans_es._is_plural('San Pedro') is False
 
 
 def test_translator_lang_setter():
@@ -102,6 +113,8 @@ def test_strategy_season_formatting():
     assert fr.format_season_name('Advent') == "l'Avent"
 
     assert ja.format_season_name('Advent') == '待降節'
+    es = Translator('es')
+    assert es.format_season_name('Advent') == 'el Adviento'
 
 
 def test_strategy_today_and_this_day():
@@ -120,6 +133,10 @@ def test_strategy_today_and_this_day():
     assert ja.get_today() == '今日'
     assert ja.get_this_day(is_feast=True) == 'この祝日'
     assert ja.get_this_day(is_feast=False) == 'この平休日'
+    es = Translator('es')
+    assert es.get_today() == 'Hoy'
+    assert es.get_this_day(is_feast=True) == 'Esta fiesta'
+    assert es.get_this_day(is_feast=False) == 'Esta feria'
 
 
 def test_strategy_fifth_sunday_of_easter():
@@ -133,6 +150,11 @@ def test_strategy_fifth_sunday_of_easter():
     )
     assert fr.format_fifth_sunday_of_easter('5e', 'Pâques') == '5e dimanche de Pâques'
     assert ja.format_fifth_sunday_of_easter('第五', '復活節') == '復活節後第五主日'
+    es = Translator('es')
+    assert (
+        es.format_fifth_sunday_of_easter('Quinto', 'Pascua')
+        == 'Quinto domingo después de Pascua'
+    )
 
 
 def test_strategy_ics_summary():
@@ -203,6 +225,7 @@ def test_calendar_name_and_prodid_localization():
         ('en', 'TLM Calendar'),
         ('fr', 'Messe traditionnelle'),
         ('ja', '特別形式のミサ暦'),
+        ('es', 'Calendario Tridentino'),
     ]:
         cal = LiturgicalCalendar(2024, lang=lang)
         ics_bytes = cal.to_ical()

@@ -71,7 +71,7 @@ class JapaneseStrategy(BaseLanguageStrategy):
     CORE_OVERRIDES = {
         'Epiphany': '公現',
         'Pentecost': '聖霊降臨',
-        'Easter': '復活',
+        'Easter': '御復活',
         'Advent': '待降節',
         'Lent': '四旬節',
         'Ascension': '昇天',

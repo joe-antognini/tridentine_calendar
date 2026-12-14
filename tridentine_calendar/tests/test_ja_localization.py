@@ -17,6 +17,12 @@ def test_ja_feast_full_name():
     # Normal feast (Class III)
     assert translator.format_feast_full_name(
         'St. Hilary', 3) == '聖ヒラリオの祝日'
+    # Feast with titles uses full-width parentheses without preceding space
+    assert translator.format_feast_full_name(
+        'St. Bibiana', 3, titles=['Virgin', 'Martyr']
+    ) == '聖ビビアナ（童貞、殉教者）の祝日'
+    # St. Cecilia has matching full-width parentheses
+    assert translator.translate('St. Cecilia') == '聖チェチリア（聖セシリア）'
     # Commemoration (Class IV)
     assert translator.format_feast_full_name(
         'St. Hilary', 4) == '聖ヒラリオの記念'

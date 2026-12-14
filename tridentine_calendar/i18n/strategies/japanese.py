@@ -119,7 +119,7 @@ class JapaneseStrategy(BaseLanguageStrategy):
         if titles:
             titles_str = self.format_titles(titles)
             if titles_str:
-                translated_name = f"{translated_name} ({titles_str})"
+                translated_name = f"{translated_name}（{titles_str}）"
 
         is_generic_sunday = ('Sunday' in name or '主日' in translated_name)
         is_vigil = (

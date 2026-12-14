@@ -469,8 +469,9 @@ class TestLiturgicalCalendar(unittest.TestCase):
         self.assertIn('司教', desc_ja)
         self.assertIn('証聖者', desc_ja)
         self.assertIn('教会博士', desc_ja)
-        self.assertIn('(', desc_ja)
-        self.assertIn(')', desc_ja)
+        self.assertIn(
+            '聖ボナヴェントゥラ（司教、証聖者、教会博士）の祝日', desc_ja
+        )
 
         event_ja.urls = [
             LiturgicalCalendarEventUrl('https://example.com', 'Bonaventure')

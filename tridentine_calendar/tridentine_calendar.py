@@ -696,11 +696,11 @@ def _feast_sort_key(feast):
         feast: A `LiturgicalEvent` object.
 
     Returns:
-        The rank of the feast if it has one and is a liturgical event, otherwise 4.
+        The rank of the feast if it has one and is a liturgical event, otherwise 5.
 
     """
     if not feast.liturgical_event or not feast.rank:
-        return 4
+        return 5
     elif feast.addition:
         return feast.rank + .5
     elif feast.rank == 2 and feast.is_vigil:

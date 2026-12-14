@@ -267,7 +267,27 @@ class TestFeastComparison(unittest.TestCase):
 
         feast = LiturgicalCalendarEvent(
             dt.date(2018, 10, 31), name='Halloween', liturgical_event=False)
-        self.assertEqual(_feast_sort_key(feast), 4)
+        self.assertEqual(_feast_sort_key(feast), 5)
+
+    def test_non_liturgical_event_does_not_outrank_commemoration(self):
+        """Non-liturgical observances (e.g. Plough Monday) must not outrank Class IV feasts."""
+        cal = LiturgicalCalendar(2027)
+        jan_11 = dt.date(2027, 1, 11)
+        events = cal[jan_11]
+        self.assertEqual([e.name for e in events], ['Pope Hyginus', 'Plough Monday'])
+
+        import icalendar
+        ics = icalendar.Calendar.from_ical(cal.to_ical())
+        jan_11_events = [
+            c for c in ics.walk('VEVENT')
+            if c.get('dtstart').dt == jan_11
+        ]
+        hyginus_ics = next(
+            c for c in jan_11_events
+            if 'Pope Hyginus' in str(c.get('summary'))
+        )
+        self.assertNotIn('outranked', str(hyginus_ics.get('description')).lower())
+        self.assertFalse(str(hyginus_ics.get('summary')).startswith('›'))
 
 
 class TestLiturgicalYearSmoke(unittest.TestCase):

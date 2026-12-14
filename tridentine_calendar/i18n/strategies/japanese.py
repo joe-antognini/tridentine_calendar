@@ -37,7 +37,7 @@ class JapaneseStrategy(BaseLanguageStrategy):
         'liturgical_color': '典礼色は{color}です。',
         'outranking': '{feast}は{outranking_feast}に譲ります（記念のみ）。',
         'outranking_this_year': (
-            '今年は{feast}は{outranking_feast}に譲ります（記念のみ）。'),
+            '今年、{feast}は{outranking_feast}に譲ります（記念のみ）。'),
         'holy_day': '{name}は守るべき祝日です。',
         'no_special_liturgy': '{name}には特別な典礼はありません。',
         'today_is_commemoration': '今日は記念日です。',

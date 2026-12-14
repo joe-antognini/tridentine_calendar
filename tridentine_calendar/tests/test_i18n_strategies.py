@@ -279,7 +279,7 @@ def test_outranking_capitalization():
 
     assert ja_trans.format_outranking(
         '聖プラクセデス', '聖ラウレンツィオ', False
-    ) == '今年は聖プラクセデスは聖ラウレンツィオに譲ります（記念のみ）。'
+    ) == '今年、聖プラクセデスは聖ラウレンツィオに譲ります（記念のみ）。'
 
 
 def _find_i18n_csvs() -> list[Path]:

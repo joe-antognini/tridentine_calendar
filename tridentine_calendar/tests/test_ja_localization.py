@@ -21,6 +21,16 @@ def test_ja_feast_full_name():
     assert translator.format_feast_full_name(
         'St. Bibiana', 3, titles=['Virgin', 'Martyr']
     ) == '聖ビビアナ（童貞、殉教者）の祝日'
+    # Redundant titles already present in the translated name are omitted
+    assert translator.format_feast_full_name(
+        'Pope Damasus I', 3, titles=['Pope', 'Confessor']
+    ) == '聖ダマゾ一世教皇（証聖者）の祝日'
+    assert translator.format_feast_full_name(
+        'St. Mark', 2, titles=['Evangelist', 'Martyr']
+    ) == '福音史家聖マルコ（殉教者）の祝日'
+    assert translator.format_feast_full_name(
+        'St. Anne', 2, titles=['Mother of the Blessed Virgin Mary']
+    ) == '童貞聖マリアの御母、聖アンナの祝日'
     # St. Cecilia has matching full-width parentheses
     assert translator.translate('St. Cecilia') == '聖チェチリア（聖セシリア）'
     # Commemoration (Class IV)

@@ -117,7 +117,10 @@ class JapaneseStrategy(BaseLanguageStrategy):
     ) -> str:
         translated_name = self.translate(name)
         if titles:
-            titles_str = self.format_titles(titles)
+            remaining = [
+                t for t in titles if self.translate(t) not in translated_name
+            ]
+            titles_str = self.format_titles(remaining)
             if titles_str:
                 translated_name = f"{translated_name}（{titles_str}）"
 

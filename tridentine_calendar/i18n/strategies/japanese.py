@@ -6,6 +6,7 @@ import datetime as dt
 import io
 from importlib import resources
 from typing import Any, Dict, List, Optional
+import urllib.parse
 
 from tridentine_calendar.i18n.base import BaseLanguageStrategy
 from tridentine_calendar.utils import iterate_liturgical_year
@@ -85,9 +86,21 @@ class JapaneseStrategy(BaseLanguageStrategy):
         self._load_csv('i18n/ja/titles_lexicon.csv', 'en', 'ja')
         self._load_csv('i18n/ja/color_lexicon.csv', 'en', 'ja')
         self._load_csv('i18n/ja/class_lexicon.csv', 'en', 'ja')
+        self._load_wikipedia_urls('i18n/ja/wikipedia_urls.csv')
 
         for en, ja in self.CORE_OVERRIDES.items():
             self.translations[en] = ja
+
+    def localize_urls(self, raw_urls: List[Any]) -> List[Any]:
+        """Return only Japanese Wikipedia URLs mapped from English Wikipedia entries."""
+        localized: List[Any] = []
+        for elem in raw_urls:
+            url = elem['url'] if isinstance(elem, dict) else elem
+            if url in self.wikipedia_urls:
+                localized.append(self.wikipedia_urls[url])
+            elif urllib.parse.urlparse(url).netloc == 'ja.wikipedia.org':
+                localized.append(elem)
+        return localized
 
     def format_titles(self, titles: List[str], plural: bool = False) -> str:
         if not titles:

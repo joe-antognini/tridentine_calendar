@@ -141,3 +141,38 @@ def test_ja_separate_templates_for_ferias_vigils_sundays_observances():
     assert translator.format_season_name('Christmastide') == '御降誕の祝日の期間'
     assert translator.format_season_name('Paschal Triduum') == '聖なる過越の三日間'
     assert translator.format_season_name('Shrovetide') == '謝肉祭の期間'
+
+
+def test_ja_wikipedia_url_localization():
+    """Japanese strategy maps English Wikipedia URLs and drops English-only links."""
+    from tridentine_calendar.tridentine_calendar import LiturgicalCalendarEventUrl
+
+    trans = Translator('ja')
+    raw_urls = [
+        'https://www.fisheaters.com/customs1.html',
+        {'url': 'https://www.newadvent.org/cathen/11063b.htm', 'description': 'x'},
+        'https://en.wikipedia.org/wiki/Advent',
+        'https://en.wikipedia.org/wiki/Nonexistent_Unmapped_Page',
+        'https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%89%E3%83%99%E3%83%B3%E3%83%88',
+    ]
+    localized = trans.localize_urls(raw_urls)
+    assert len(localized) == 2
+    assert all(
+        url.startswith('https://ja.wikipedia.org/wiki/')
+        for url in localized
+    )
+
+    url_obj = LiturgicalCalendarEventUrl.from_json(localized[0])
+    assert url_obj.description == 'アドベント (Wikipedia)'
+
+    # End-to-end calendar event description uses ja.wikipedia.org and drops English
+    # links.
+    cal = LiturgicalCalendar(2026, lang='ja')
+    st_nicholas = next(
+        e for e in cal[dt.date(2025, 12, 6)] if e.name == 'St. Nicholas'
+    )
+    desc = st_nicholas.generate_description()
+    assert 'https://ja.wikipedia.org/wiki/' in desc
+    assert 'https://en.wikipedia.org/' not in desc
+    assert 'fisheaters.com' not in desc
+    assert 'newadvent.org' not in desc

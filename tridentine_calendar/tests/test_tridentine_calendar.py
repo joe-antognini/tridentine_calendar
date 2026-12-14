@@ -270,7 +270,7 @@ class TestFeastComparison(unittest.TestCase):
         self.assertEqual(_feast_sort_key(feast), 5)
 
     def test_non_liturgical_event_does_not_outrank_commemoration(self):
-        """Non-liturgical observances (e.g. Plough Monday) must not outrank Class IV feasts."""
+        """Non-liturgical observances must not outrank Class IV feasts."""
         cal = LiturgicalCalendar(2027)
         jan_11 = dt.date(2027, 1, 11)
         events = cal[jan_11]

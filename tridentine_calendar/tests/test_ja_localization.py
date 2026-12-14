@@ -102,6 +102,14 @@ def test_ja_newly_added_feasts_are_translated():
         'Fourteen Holy Helpers',
         'St. Rosalia',
         'St. Mary of Egypt',
+        'St. Hildegard of Bingen',
+        'St. Pio of Pietrelcina',
+        'Our Lady of Walsingham',
+        'Canadian Martyrs',
+        'St. Francis Borgia',
+        'St. Peter of Alcántara',
+        'Halloween',
+        'St. Cabrini',
     ]
     for name in names:
         assert translator.translate(name) != name, f'Missing translation for {name}'
